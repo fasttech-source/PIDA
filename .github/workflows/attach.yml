@@ -1,0 +1,18 @@
+name: Attach PIDA 2 installers
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: installers-v2.0.0
+          persist-credentials: false
+      - name: Verify and attach the five release files to the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum -c SHA256SUMS.txt
+          gh release upload v2.0.0 PIDA-Setup-2.0.0-x64.exe PIDA-2.0.0-Android.apk update.json update.json.sig SHA256SUMS.txt --clobber
