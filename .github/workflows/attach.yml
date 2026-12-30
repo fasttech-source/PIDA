@@ -12,12 +12,12 @@ jobs:
           GH_REPO: fasttech-source/PIDA
         run: |
           set -euo pipefail
-          files=(PIDA-Setup-2.0.0-x64.exe PIDA-2.0.0-Android.apk update.json update.json.sig SHA256SUMS.txt)
+          files=(PIDA-Setup-2.1.0-x64.exe PIDA-2.1.0-Android.apk update.json update.json.sig SHA256SUMS.txt)
           for asset in "${files[@]}"; do
-            curl --fail --silent --show-error --location -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github.raw+json' "https://api.github.com/repos/$GH_REPO/contents/$asset?ref=installers-v2.0.0" > "$asset"
+            curl --fail --silent --show-error --location -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github.raw+json' "https://api.github.com/repos/$GH_REPO/contents/$asset?ref=installers-v2.1.0" > "$asset"
           done
-          echo 'da8bc621716c16970ae56369ab76bdc3706d3e7f770b902191859db51d6e9ade  SHA256SUMS.txt' | sha256sum -c -
+          echo '3ecaa0b6c92435eb978696d81b28bc308b28f42e4d493a746b6fefc3910362f5  SHA256SUMS.txt' | sha256sum -c -
           sha256sum -c SHA256SUMS.txt
           for asset in "${files[@]}"; do
-            curl --fail --silent --show-error -H "Authorization: Bearer $GH_TOKEN" -H "Content-Type: application/octet-stream" --data-binary "@$asset" "https://uploads.github.com/repos/$GH_REPO/releases/503419060/assets?name=$asset" | jq -r .name
+            curl --fail --silent --show-error -H "Authorization: Bearer $GH_TOKEN" -H "Content-Type: application/octet-stream" --data-binary "@$asset" "https://uploads.github.com/repos/$GH_REPO/releases/503473642/assets?name=$asset" | jq -r .name
           done
