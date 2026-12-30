@@ -6,13 +6,16 @@ jobs:
   attach:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: installers-v2.0.0
-          persist-credentials: false
       - name: Verify and attach the five release files to the draft
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: fasttech-source/PIDA
         run: |
+          set -euo pipefail
+          files=(PIDA-Setup-2.0.0-x64.exe PIDA-2.0.0-Android.apk update.json update.json.sig SHA256SUMS.txt)
+          for asset in "${files[@]}"; do
+            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GH_REPO/contents/$asset?ref=installers-v2.0.0" > "$asset"
+          done
+          echo 'da8bc621716c16970ae56369ab76bdc3706d3e7f770b902191859db51d6e9ade  SHA256SUMS.txt' | sha256sum -c -
           sha256sum -c SHA256SUMS.txt
-          gh release upload v2.0.0 PIDA-Setup-2.0.0-x64.exe PIDA-2.0.0-Android.apk update.json update.json.sig SHA256SUMS.txt --clobber
+          gh release upload v2.0.0 "${files[@]}" --clobber --repo "$GH_REPO"
