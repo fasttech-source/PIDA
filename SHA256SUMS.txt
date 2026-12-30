@@ -1,0 +1,4 @@
+1d15d3106bca2772e2a903e966b6bc6d560b71b7de817e9dd9d73ebffb585ef1  PIDA-Setup-2.3.0-x64.exe
+bd8458ededa3d555d4f5875782cc44268e191d9aa52bc64e86c15f8e34cb356c  PIDA-2.3.0-Android.apk
+3aeec3e2d03fd6f851b489724774dbcc99c747d63c1a2416a5ec9da9d9dfde16  update.json
+f00aaf3b52cac505d238e23a5d1291ada1b580074886b56c204aecaa0bf2fe5c  update.json.sig
